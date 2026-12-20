@@ -148,6 +148,13 @@ const PLAN_ORDER = [
   // *(2026-10-12: P16 ran before it too, and files ahead of it; P12A is still the
   // phase in front of us, and now the last before beta again.)*
   ['p12a-the-look', 'P12A'],
+  // **After P12A by filing, ahead of it by execution — P16's case again**
+  // (2026-12-20, written the day after the owner directed the Setting /
+  // Scenario / Treatment reframe, 26 B21, and asked that it not be put off).
+  // Neither phase has opened, so this is the plan's order; the refile that puts
+  // P17 at 35 and P12A at 36 is this script's, at P17's merge, by `--plan` and
+  // `--rename` and never by hand — as P16's was.
+  ['p17-setting-and-scenario', 'P17'],
 ];
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });

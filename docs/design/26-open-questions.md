@@ -686,8 +686,14 @@ blank greeting is never offered or played.
 *[03 §6](03-data-model.md), [04 §7.2](04-schemas.md),
 [P14 §1.7](workplan/31-p14-scene-and-session-import.md), [the API reference](../api.md)*
 
-**B19. May a Setup carry a cast that is not a party? — OPEN, for the owner;
-recorded 2026-10-04, and left as a documented asymmetry until it is answered.**
+**B19. May a Setup carry a cast that is not a party? — ~~OPEN, for the owner;
+recorded 2026-10-04, and left as a documented asymmetry until it is answered~~
+RESOLVED 2026-12-20 by the owner, through [B21](#b-data-model-questions):
+the cast that is not a party lives on the Scenario.** A Scenario's
+`npc`-billed actors are seated at creation according to its `npcSeating`:
+`none` (the default), `seated`, or `seated-dead`. A Setup can override it, and
+it is built at [P17.3](workplan/36-p17-setting-and-scenario.md). *The rest of
+this entry is the question as it was asked.*
 A Setup's `cast` ([04 §7](04-schemas.md)) has `personaOptions`, `partyDefault`
 and `narrator`, and nothing for *who is in the scene*. Since P7.3 a session has
 had both: a **cast**, the actors seated in it (`PUT /sessions/:id/cast`, since
@@ -913,6 +919,64 @@ recipe taken back out of `EmbeddedMedia` and nowhere else — and recorded at
 *[18 §5](18-character-studio.md), [00 §3.2](00-stance.md),
 [22 §7](22-internal-contracts.md), [06 §10.7](06-modes-and-turn-pipeline.md),
 [04 §3](04-schemas.md), [P9 §1.1](workplan/26-p9-implementation.md)*
+
+**B21. Is Treatment one object, or three? — RESOLVED 2026-12-19 by the owner:
+three — Setting, Scenario and Treatment — and the phase that builds it,
+[P17](workplan/36-p17-setting-and-scenario.md), runs at once.** The owner tried
+the software as a player and could not say what a Treatment was. Asked why
+*Scenario* had been dropped, the answer was [04 §6](04-schemas.md)'s rename note.
+Each of its three objections (Setting is the world book, World reads backwards,
+Scenario is the conflated object in both sources and the *child* in Marinara's
+own reframe) argued against a word placed **on the wrong level**. The object
+they were judging held three things: world pointers (`lore`, `cast`, `hooks`), a
+game's premise (`framing`, `openings`), and a style (`tone`, `writingSamples`,
+`stagingNotes`). *Treatment* was the honest name for the third of those, and no
+single name fit all three. The owner's reframe splits the object instead of
+renaming it:
+
+- **Setup**: *the full set of things associated with a ready-to-play session.*
+- **Setting**: the word's ordinary meaning. It keeps the existing preference for
+  pointing to lorebooks over containing world detail, *but with at least a
+  "summary" field (roughly a single lorebook entry)* that tells the model how to
+  use the included books and tells the person what the setting is.
+- **Scenario**: *in the Aventuras style*, a particular situation within a
+  setting, *bundled in much the manner that first messages are part of
+  character cards*. One setting has many scenarios.
+- **Treatment**: *the stylistic stuff*. A setting carries the default, and a
+  scenario can override it, *as can the setup*.
+- **World**: the existing [15](15-world.md) container, unchanged, holding Settings
+  where it held Treatments.
+
+This is Marinara's deferred reframe ([01 §1](01-source-survey.md): *make Setting
+the first-class entity and scenarios its children*), now using both of
+Marinara's words. On 2026-12-20 the owner directed that it be written up as *a
+phase of work meant to be done basically immediately … not something to allow
+to be put off*. [P17 §0.1](workplan/36-p17-setting-and-scenario.md) gives the
+reasons that timing is cheap now: beta freezes the portable schemas, and
+[P12A](workplan/35-p12a-the-look.md) would otherwise build its editors twice.
+**The shapes, the upgrade and the gate are P17's §1 to §3.** The plan left
+three choices to the owner, and ***the owner answered all three on
+2026-12-20***:
+- **The configuration screen is renamed *Configuration***, at
+  `/configuration`, and `/settings` and `/config` both redirect to it. The
+  plan had recommended Preferences
+  ([P17 §1.8](workplan/36-p17-setting-and-scenario.md)).
+- **What a Scenario's `npc` cast does at creation is a three-way `npcSeating`**: `none`
+  (the default), `seated`, or `seated-dead`, which seats the NPCs with the
+  cast status `dead` for the sake of a World's later continuity. It is set on
+  the Scenario and can be overridden by the Setup. **This answers B19 above**
+  ([P17 §1.5](workplan/36-p17-setting-and-scenario.md)).
+- **An Aventuras scenario imports as one Setting by default**, and the import
+  preview can instead add it to an existing Setting as a Scenario. The plan
+  had proposed grouping scenarios by their shared lorebook
+  ([P17 §1.9](workplan/36-p17-setting-and-scenario.md)).
+
+**The design notes are
+rewritten at P17.0.** Until then, [03 §4, §7](03-data-model.md) and
+[04 §6, §7](04-schemas.md) describe what this decision replaces, and each
+carries a dated note saying so.
+*[04 §6](04-schemas.md), [03 §4](03-data-model.md), [03 §7](03-data-model.md),
+[01 §1](01-source-survey.md), [P17](workplan/36-p17-setting-and-scenario.md)*
 
 ---
 

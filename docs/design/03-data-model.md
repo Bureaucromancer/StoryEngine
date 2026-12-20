@@ -13,6 +13,13 @@ once while writing the importer.)*
 
 ## 1. The object set
 
+***Superseded by decision, 2026-12-19 — rewritten at [P17.0](workplan/36-p17-setting-and-scenario.md).*** *The owner
+split today's Treatment into three kinds, making the portable set seven ([26 B21](26-open-questions.md)): **Setting** (the world, one `summary`
+and links to the books), **Scenario** (a situation, held inside its Setting), and
+**Treatment** (style alone, a Setting's default that a Scenario or a Setup can
+override). Until P17.0 lands, this section describes what that decision replaces,
+and [P17 §1](workplan/36-p17-setting-and-scenario.md) is the shape to build against.*
+
 Eight persistent kinds. Everything else is a sub-structure of one of them.
 
 | Kind | Portable | What it is |
@@ -506,6 +513,13 @@ That wants the location channel to exist and real sessions to tune against.
 ---
 
 ## 4. Treatment
+
+***Superseded by decision, 2026-12-19 — rewritten at [P17.0](workplan/36-p17-setting-and-scenario.md).*** *The owner
+split today's Treatment into three kinds ([26 B21](26-open-questions.md)): **Setting** (the world, one `summary`
+and links to the books), **Scenario** (a situation, held inside its Setting), and
+**Treatment** (style alone, a Setting's default that a Scenario or a Setup can
+override). Until P17.0 lands, this section describes what that decision replaces,
+and [P17 §1](workplan/36-p17-setting-and-scenario.md) is the shape to build against.*
 
 The requirement, restated as an invariant:
 
@@ -1435,6 +1449,13 @@ touches can find it.
 ---
 
 ## 7. Setup and World — two jobs, split
+
+***Superseded by decision, 2026-12-19 — rewritten at [P17.0](workplan/36-p17-setting-and-scenario.md).*** *The owner
+split today's Treatment into three kinds, and Setup keeps only the choices that make a session ready to play ([26 B21](26-open-questions.md)): **Setting** (the world, one `summary`
+and links to the books), **Scenario** (a situation, held inside its Setting), and
+**Treatment** (style alone, a Setting's default that a Scenario or a Setup can
+override). Until P17.0 lands, this section describes what that decision replaces,
+and [P17 §1](workplan/36-p17-setting-and-scenario.md) is the shape to build against.*
 
 > **Definitions: [04 §7](04-schemas.md) (Setup), [04 §9](04-schemas.md) (World).**
 
