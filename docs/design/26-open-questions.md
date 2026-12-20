@@ -686,8 +686,14 @@ blank greeting is never offered or played.
 *[03 §6](03-data-model.md), [04 §7.2](04-schemas.md),
 [P14 §1.7](workplan/31-p14-scene-and-session-import.md), [the API reference](../api.md)*
 
-**B19. May a Setup carry a cast that is not a party? — OPEN, for the owner;
-recorded 2026-10-04, and left as a documented asymmetry until it is answered.**
+**B19. May a Setup carry a cast that is not a party? — ~~OPEN, for the owner;
+recorded 2026-10-04, and left as a documented asymmetry until it is answered~~
+RESOLVED 2026-12-20 by the owner, through [B21](#b-data-model-questions):
+the cast that is not a party lives on the Scenario.** A Scenario's
+`npc`-billed actors are seated at creation according to its `npcSeating`:
+`none` (the default), `seated`, or `seated-dead`. A Setup can override it, and
+it is built at [P17.3](workplan/36-p17-setting-and-scenario.md). *The rest of
+this entry is the question as it was asked.*
 A Setup's `cast` ([04 §7](04-schemas.md)) has `personaOptions`, `partyDefault`
 and `narrator`, and nothing for *who is in the scene*. Since P7.3 a session has
 had both: a **cast**, the actors seated in it (`PUT /sessions/:id/cast`, since
@@ -948,14 +954,24 @@ phase of work meant to be done basically immediately … not something to allow
 to be put off*. [P17 §0.1](workplan/36-p17-setting-and-scenario.md) gives the
 reasons that timing is cheap now: beta freezes the portable schemas, and
 [P12A](workplan/35-p12a-the-look.md) would otherwise build its editors twice.
-**The shapes, the upgrade and the gate are P17's §1 to §3.** Three of the plan's
-choices are recommendations for the owner, not settled decisions: rename the
-configuration screen to *Preferences* so *Setting* is free
-([P17 §1.8](workplan/36-p17-setting-and-scenario.md)); read a Scenario's `npc`
-billing as seated, which answers **B19** above on the object where it belongs
-([P17 §1.5](workplan/36-p17-setting-and-scenario.md)); and group Aventuras
-scenarios that share a linked lorebook into one Setting
-([P17 §1.9](workplan/36-p17-setting-and-scenario.md)). **The design notes are
+**The shapes, the upgrade and the gate are P17's §1 to §3.** The plan left
+three choices to the owner, and ***the owner answered all three on
+2026-12-20***:
+- **The configuration screen is renamed *Configuration***, at
+  `/configuration`, and `/settings` and `/config` both redirect to it. The
+  plan had recommended Preferences
+  ([P17 §1.8](workplan/36-p17-setting-and-scenario.md)).
+- **What a Scenario's `npc` cast does at creation is a three-way `npcSeating`**: `none`
+  (the default), `seated`, or `seated-dead`, which seats the NPCs with the
+  cast status `dead` for the sake of a World's later continuity. It is set on
+  the Scenario and can be overridden by the Setup. **This answers B19 above**
+  ([P17 §1.5](workplan/36-p17-setting-and-scenario.md)).
+- **An Aventuras scenario imports as one Setting by default**, and the import
+  preview can instead add it to an existing Setting as a Scenario. The plan
+  had proposed grouping scenarios by their shared lorebook
+  ([P17 §1.9](workplan/36-p17-setting-and-scenario.md)).
+
+**The design notes are
 rewritten at P17.0.** Until then, [03 §4, §7](03-data-model.md) and
 [04 §6, §7](04-schemas.md) describe what this decision replaces, and each
 carries a dated note saying so.

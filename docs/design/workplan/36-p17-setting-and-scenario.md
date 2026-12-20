@@ -37,8 +37,8 @@ them:
 > into a Treatment called "Hardboiled" and apply that Treatment to a second,
 > unrelated Setting. Start a game from each: the start form reads Setting →
 > Scenario → Treatment, and nobody has to be told what a Treatment is. Import an
-> Aventuras vault whose three scenarios share one lorebook, and get one Setting
-> with three Scenarios.*
+> Aventuras vault with three scenarios and get three Settings; import a fourth
+> scenario straight into one of them, and that Setting has two Scenarios.*
 
 **What makes the phase smaller than it looks:** this is mostly a regrouping of
 existing fields, not new behaviour. Every field the new kinds carry already
@@ -234,9 +234,13 @@ interface Scenario {
    *  turn through its own slot. The old `framing`'s heir. */
   premise: string
   openings: Openings
-  /** Billing for this game. `npc` is seated at creation; `party-option` and
-   *  `persona-option` are offered; see §1.5. */
+  /** Billing for this game. `party-option` and `persona-option` are offered;
+   *  what happens to `npc` billing at creation is `npcSeating`'s. §1.5. */
   cast: CastEntry[]
+  /** Whether the `npc`-billed cast is seated when a session starts: not at all
+   *  (the default), seated, or seated with the status `dead`. A Setup may
+   *  override it. §1.5. */
+  npcSeating?: "none" | "seated" | "seated-dead"
   hooks: PlotHook[]                // additional to the Setting's
   goals: Goal[]
   storySoFar?: string
@@ -281,6 +285,8 @@ interface Setup {
     partyDefault: Ref[]
     narrator: Ref | null
   }
+  /** Overrides the Scenario's `npcSeating` when present. §1.5. */
+  npcSeating?: "none" | "seated" | "seated-dead"
   /** Beyond what the Setting links. */
   lore: LoreLink[]
 
@@ -396,12 +402,25 @@ retrieved lore, because its job is to orient the reading of that lore.
 - **Cast.** A Setting's `cast` is its recurring people, and it is **offered,
   never seated**. They appear in the start form's character picker with their
   billing, and nothing more happens. A Scenario's `cast` is this game's
-  billing, and **its `npc` billing is read at creation as seated, not as
-  party**. That gives [26 B19](../26-open-questions.md)'s missing *cast that is
-  not a party* a home on the object where it belongs, without adding a field
-  to Setup. **This is a proposed answer to B19, and B19 is the owner's**: P17.0
-  writes it into B19 as *recommended* and builds it only on the owner's yes.
-  Without a yes, `npc` stays read by nothing at creation, as today.
+  billing. ***What its `npc` billing does at creation is the owner's answer of
+  2026-12-20***, and it answers [26 B19](../26-open-questions.md)'s missing
+  *cast that is not a party*. The Scenario carries a three-way `npcSeating`,
+  and a Setup can override it:
+  - **`none`, the default.** The NPCs are listed on the Scenario and nothing
+    happens at creation, which is how sessions behave today.
+  - **`seated`.** Each `npc`-billed actor is seated in the session's cast, not
+    made a party member. This is the *who is here* that B19 asked for.
+  - **`seated-dead`.** Each is seated with the status `dead`, one of the cast
+    statuses sessions already have (`alive`, `dead`, `departed`, in
+    `packages/server/src/sessions/cast.ts`). The model knows the person
+    existed, and the cast does not treat them as present. The owner's reason
+    is the World's future continuity ([15 §4](../15-world.md)): a scenario set
+    after someone's death in a shared world can say so without deleting them.
+    A dead seat contributes no greeting ([26 B18](../26-open-questions.md)).
+
+  The default is `none` so that an upgraded or imported Scenario starts the way
+  it did before this phase. A `setup/1` upgraded to `/2` has no override, and
+  its Scenario has `none`.
 - **Hooks.** A Setting's hooks are world-scale and a Scenario's are
   situational, and the pool is their union. The pool order becomes Setting,
   Scenario, lorebooks, session, which is the current order with the Setting in
@@ -525,16 +544,16 @@ schema change has:
 P16.3g's practice applies: the publish review says which builds can read the
 file, and this phase updates that sentence.
 
-### 1.8 The name collision with the Settings screen
+### 1.8 The name collision with the Settings screen — *Configuration*
 
 [04 §6](../04-schemas.md)'s second reason against *Setting* still applies: the
-configuration screen is *Settings*. **Recommended: rename the configuration
-screen to *Preferences***, at `/preferences`, keeping `/settings` as a redirect
-so bookmarks still work, and keep *Setting* for the kind. The library kind
-is the noun a person meets most often while playing, and *Preferences* is an
-ordinary name for configuration. **The owner decides**, and the decision is
-recorded in B21 at P17.0. If the owner says no, the kind stays *Setting* and the
-screen stays *Settings*, and the collision remains a known cost, not a blocker.
+configuration screen is *Settings*. ***The owner's answer, 2026-12-20: rename
+it Configuration, with `/settings` and `/config` both redirecting.*** The
+screen's heading and navigation label become *Configuration*, and its route
+becomes `/configuration`. `/settings` redirects so existing bookmarks still
+work, and `/config` redirects because it is the short form people type. The
+library kind keeps the name *Setting*. *(The plan had recommended
+Preferences, and the owner chose Configuration instead.)*
 
 ### 1.9 Imports and exports: the source vocabularies now line up
 
@@ -545,12 +564,20 @@ screen stays *Settings*, and the collision remains a known cost, not a blocker.
   text usually mixes world and premise, and putting it in the premise is the
   correct default for that. An imported Setting has an empty summary, and the
   person is prompted to write one.
-- **Aventuras `VaultScenario`s that share a `linkedLorebookId` within one
-  import become one Setting with several Scenarios.** This is the one
-  structural change to import behaviour, and the demo's last sentence. The
-  Setting takes the book's name. A scenario with no linked book becomes a
-  Setting of its own. `npcs` become the Scenario's cast, and the scenario's
-  description becomes its premise.
+- **Aventuras: one `VaultScenario` becomes one Setting by default, and the
+  import can put a scenario into an existing Setting instead.** This is the
+  owner's answer of 2026-12-20. The plan had proposed grouping by
+  `linkedLorebookId`, and the owner chose the predictable default plus an
+  explicit choice. By default each `VaultScenario` becomes a Setting holding
+  one Scenario: the linked book becomes the Setting's `lore`, the scenario's
+  description becomes the Scenario's `premise`, and its `npcs` become the
+  Scenario's cast with `npcSeating: none`. In the import preview, each
+  scenario row also offers ***Add to a setting…***, which picks a Setting
+  already in the library or one created earlier in the same import. The
+  scenario then becomes one more Scenario in that Setting. Its linked book is
+  added to the Setting's `lore` if the Setting does not already link it, so
+  merging loses nothing. Grouping is therefore always the person's decision,
+  never an inference from a shared book.
 - **Exports.** A Scenario exports as a card's `scenario`, as the Setting's
   summary followed by the Scenario's premise, and as an Aventuras scenario. A
   Setting exports as an Aventuras scenario per Scenario. The exporter's
@@ -640,9 +667,10 @@ identical.
 
 ### P17.4 — Import and export
 
-The card, Aventuras grouping by linked book, exports, the `.seworld` closure and
-reader, and single-object export (§1.9). The import preview says *a Setting with
-three scenarios* where it now says three Treatments. The assistant's docs
+The card, Aventuras' one-scenario-one-Setting default with *Add to a setting…*
+in the preview, exports, the `.seworld` closure and reader, and single-object
+export (§1.9). The import preview names Settings where it now names
+Treatments. The assistant's docs
 lorebook entries that name Treatment are updated.
 
 ### P17.5 — The client
@@ -659,8 +687,11 @@ lorebook entries that name Treatment are updated.
   Setting → Scenario → Treatment (the one in force shown, overridable) → mode,
   preset and persona. *Save as a setup* and *Add to the setting* are both on
   the form.
-- **The configuration screen** is renamed *Preferences* if the owner agrees
-  (§1.8), with the redirect.
+- **The configuration screen** is renamed *Configuration*, at
+  `/configuration`, with `/settings` and `/config` redirecting (§1.8).
+- **The Scenario editor's cast section** has the three-way *NPCs at the start*
+  control (none, seated, seated as dead), and the Setup form shows it with the
+  Scenario's value and a way to override it (§1.5).
 - **Strings**: every locale. The machine French is regenerated, not
   hand-patched, as sitting Q's errand describes.
 
@@ -686,7 +717,7 @@ AA, by AA's own rule.
 |---|---|---|
 | 1 | **The upgrade, on an install that had Treatments and Setups.** Every Treatment opens as a Setting with its style and its framing scenario. A Setup starts. A session started under an old Treatment plays its next turn, and the workbench shows the same framing and tone blocks as the turn before the upgrade. A trashed Treatment restores as a Setting. A pre-P17 backup and a pre-P17 `.seworld` import on a second install. | (ii) and (iii). A migration of portable kinds strands authored work if it is wrong, and only an install with real history can show that. The CI test proves it on fixtures, not on a person's library. |
 | 2 | **The nouns, read cold.** Someone who has not read the design (or the owner, deliberately reading as a stranger) writes a Setting with two Scenarios, extracts its style into a Treatment, applies that Treatment to a second Setting, and starts a game from each. Does the start form read without explanation? | (i). This is the phase's reason for existing, and only a person can judge it. |
-| 3 | **One setting, many scenarios, arriving.** An Aventuras vault with three scenarios that share one lorebook imports as one Setting with three Scenarios. A SillyTavern card with a `scenario` imports as a Setting whose one Scenario has that premise. | (ii). Import is how most libraries are populated, and a wrong grouping would set the shape of every imported library. |
+| 3 | **Settings and scenarios, arriving.** An Aventuras vault with three scenarios imports as three Settings, each with one Scenario. Importing it again with *Add to a setting…* chosen for two of the rows puts those two into one existing Setting, and that Setting's `lore` gains their books. A SillyTavern card with a `scenario` imports as a Setting whose one Scenario has that premise. | (ii). Import is how most libraries are populated, and a wrong grouping would set the shape of every imported library. |
 | 4 | **Desk work: the release check, recorded.** §1.10's re-pin, with its exception named, is written into §3.3 and [work plan §0.2](01-work-plan.md). | It is the record that the seventh kind and the two bumps were intended. |
 
 ### 3.2 The remainder, which extends the standing list
@@ -696,7 +727,9 @@ AA, by AA's own rule.
   [P12A](35-p12a-the-look.md)'s rules once those rules exist.
 - A Scenario round-trips through a card export and back into another install.
 - The machine French for the three nouns, read by someone who reads French.
-- *Preferences*: a bookmark to `/settings` still lands on it.
+- *Configuration*: bookmarks to `/settings` and `/config` both land on it.
+- A Scenario seated as dead: the cast panel shows each NPC as dead, no greeting
+  plays for them, and a turn's prompt mentions them as dead and not as present.
 
 ### 3.3 What was answered
 
