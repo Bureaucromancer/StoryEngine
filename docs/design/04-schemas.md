@@ -777,6 +777,13 @@ carries no media, the zip form where it does ([03 §5.2.3](03-data-model.md)).
 
 ## 6. Treatment
 
+***Superseded by decision, 2026-12-19 — rewritten at [P17.0](workplan/36-p17-setting-and-scenario.md).*** *The owner
+split this object into three kinds ([26 B21](26-open-questions.md)): **Setting** (the world, one `summary`
+and links to the books), **Scenario** (a situation, held inside its Setting), and
+**Treatment** (style alone, a Setting's default that a Scenario or a Setup can
+override). Until P17.0 lands, this section describes what that decision replaces,
+and [P17 §1](workplan/36-p17-setting-and-scenario.md) is the shape to build against.*
+
 Carries tone, framing and *links* — never world facts. The rule that makes it
 work: a Treatment of Rain City does not describe Rain City.
 
@@ -1116,6 +1123,13 @@ the open, and is the correct place for such a choice to live.
 ---
 
 ## 7. Setup — how to start playing
+
+***Superseded by decision, 2026-12-19 — rewritten at [P17.0](workplan/36-p17-setting-and-scenario.md).*** *The owner
+split Treatment into three kinds, and Setup/2 keeps only the choices ([26 B21](26-open-questions.md)): **Setting** (the world, one `summary`
+and links to the books), **Scenario** (a situation, held inside its Setting), and
+**Treatment** (style alone, a Setting's default that a Scenario or a Setup can
+override). Until P17.0 lands, this section describes what that decision replaces,
+and [P17 §1](workplan/36-p17-setting-and-scenario.md) is the shape to build against.*
 
 An earlier draft folded this into Package, which conflated two unrelated jobs:
 *what a game is* and *how to move objects between installs*. Split, both get

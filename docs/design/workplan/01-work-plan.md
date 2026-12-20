@@ -1703,6 +1703,27 @@ having produced sessions worth putting in a World
 the phase, the second list here written before its code, and the first sitting
 past Z.
 
+### P17 — Setting, Scenario and Treatment
+
+***Written 2026-12-20, the day after the owner directed it
+([26 B21](../26-open-questions.md)), to run immediately and ahead of P12A.***
+Skeleton: [P17](36-p17-setting-and-scenario.md). It is filed after P12A and
+refiled at its merge, as P16 was.
+
+**Why there is a phase here**: the owner, using the software as a player, could
+not say what a Treatment was. The phase splits today's Treatment into a
+**Setting** (the world, with one `summary` and links to the lorebooks), the
+**Scenarios** held inside it, and a **Treatment** that is style alone. Setup
+becomes the choices that make a session ready to play. It runs before P12A for
+two reasons. Beta freezes the portable schemas to additive change. And P12A's
+editor work would otherwise be built against panels and forms this phase
+replaces. **R4 waits on it**, because P17.0 rewrites [03](../03-data-model.md)
+and [04](../04-schemas.md).
+
+**Seven stages**: the design rewritten first, then the schemas and upgraders,
+storage, creation and the turn, import and export, the client, and the audit.
+**Its gate is [sitting AB](05-manual-testing.md)**.
+
 ### P12A — The look
 
 ***Written 2026-09-22 at the same sitting as [10 §1.3](../10-ui-surfaces.md), and
